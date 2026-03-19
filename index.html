@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fraction Master — Learn Fraction Division</title>
+    <meta name="description" content="An interactive educational game that teaches fraction division through visual learning and step-by-step explanations.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="welcome-screen" class="screen active">
+        <div class="card welcome-card">
+            <div class="logo">
+                <span class="logo-icon">🧮</span>
+                <h1>Fraction Master</h1>
+                <p class="tagline">Master fraction division through play!</p>
+            </div>
+
+            <div class="difficulty-section">
+                <h3>Choose Difficulty</h3>
+                <div class="difficulty-buttons">
+                    <button class="diff-btn active" data-level="easy" id="btn-easy">
+                        <span class="diff-icon">🟢</span>
+                        <span class="diff-label">Easy</span>
+                        <span class="diff-desc">Numbers 1–5</span>
+                    </button>
+                    <button class="diff-btn" data-level="medium" id="btn-medium">
+                        <span class="diff-icon">🟡</span>
+                        <span class="diff-label">Medium</span>
+                        <span class="diff-desc">Numbers 1–10</span>
+                    </button>
+                    <button class="diff-btn" data-level="hard" id="btn-hard">
+                        <span class="diff-icon">🔴</span>
+                        <span class="diff-label">Hard</span>
+                        <span class="diff-desc">Improper fractions</span>
+                    </button>
+                </div>
+            </div>
+
+            <button id="start-btn" class="primary-btn pulse-animation">
+                🚀 Start Game
+            </button>
+
+            <div class="how-to-play">
+                <h4>📖 How to Play</h4>
+                <ol>
+                    <li>A fraction division problem appears</li>
+                    <li>Enter your answer as a simplified fraction</li>
+                    <li>Get instant feedback and visual explanations</li>
+                    <li>Score points and progress through 10 questions!</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <div id="game-screen" class="screen">
+        <div class="top-bar">
+            <div class="stat-box" id="score-box">
+                <span class="stat-icon">⭐</span>
+                <span class="stat-label">Score</span>
+                <span class="stat-value" id="score-display">0</span>
+            </div>
+            <div class="stat-box" id="timer-box">
+                <span class="stat-icon">⏱️</span>
+                <span class="stat-label">Time</span>
+                <span class="stat-value" id="timer-display">30</span>
+            </div>
+            <div class="stat-box" id="question-box">
+                <span class="stat-icon">📝</span>
+                <span class="stat-label">Question</span>
+                <span class="stat-value" id="question-display">1/10</span>
+            </div>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+
+        <div class="card game-card">
+            <div class="level-badge" id="level-badge">Easy</div>
+
+            <div class="problem-area">
+                <div class="fraction" id="fraction-1">
+                    <span class="numerator" id="num1">1</span>
+                    <span class="fraction-line"></span>
+                    <span class="denominator" id="den1">2</span>
+                </div>
+                <span class="operator">÷</span>
+                <div class="fraction" id="fraction-2">
+                    <span class="numerator" id="num2">1</span>
+                    <span class="fraction-line"></span>
+                    <span class="denominator" id="den2">4</span>
+                </div>
+                <span class="operator">=</span>
+                <span class="question-mark" id="answer-placeholder">?</span>
+            </div>
+
+            <div class="answer-section" id="answer-section">
+                <p class="input-label">Your Answer:</p>
+                <div class="answer-inputs">
+                    <div class="input-group">
+                        <input type="number" id="answer-num" placeholder="Numerator" min="0" autocomplete="off">
+                        <div class="input-fraction-line"></div>
+                        <input type="number" id="answer-den" placeholder="Denominator" min="1" autocomplete="off">
+                    </div>
+                </div>
+                <button id="submit-btn" class="primary-btn">✅ Submit Answer</button>
+            </div>
+
+            <div class="feedback" id="feedback" style="display:none;">
+                <div class="feedback-icon" id="feedback-icon"></div>
+                <p class="feedback-text" id="feedback-text"></p>
+                <p class="correct-answer" id="correct-answer-text"></p>
+            </div>
+        </div>
+
+        <div class="card visual-card" id="visual-card" style="display:none;">
+            <h3 class="visual-title">🎨 Visual Explanation</h3>
+            <div class="visual-area" id="visual-area"></div>
+            <p class="visual-caption" id="visual-caption"></p>
+        </div>
+
+        <div class="card explanation-card" id="explanation-card" style="display:none;">
+            <h3 class="explanation-title">📚 Step-by-Step Solution</h3>
+            <div class="steps-list" id="steps-list"></div>
+        </div>
+
+        <button id="next-btn" class="primary-btn next-btn" style="display:none;">
+            ➡️ Next Question
+        </button>
+    </div>
+
+    <div id="results-screen" class="screen">
+        <div class="card results-card">
+            <div class="results-icon" id="results-icon">🏆</div>
+            <h2 id="results-title">Great Job!</h2>
+            <p class="results-score" id="results-score">You scored 7/10</p>
+
+            <div class="results-stats">
+                <div class="result-stat">
+                    <span class="result-stat-value" id="result-correct">7</span>
+                    <span class="result-stat-label">Correct</span>
+                </div>
+                <div class="result-stat">
+                    <span class="result-stat-value" id="result-wrong">3</span>
+                    <span class="result-stat-label">Wrong</span>
+                </div>
+                <div class="result-stat">
+                    <span class="result-stat-value" id="result-percentage">70%</span>
+                    <span class="result-stat-label">Accuracy</span>
+                </div>
+            </div>
+
+            <div class="results-message" id="results-message"></div>
+
+            <button id="play-again-btn" class="primary-btn">🔄 Play Again</button>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
